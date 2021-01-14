@@ -49,9 +49,11 @@ Some cyberpunk 2077 files contain **raw** information, such as **textures** or *
 1. **Extract** the textures as xbm and dds/buffer with `archive -e -u -p` into a folder of your choice (see above)
 
 2. Make your **edit** to the dds file.
+
 ⚠️ Until a next update will support fully custom textures, the dds need to be more or less exactly like the vanilla textures, i.e. same resolution, same mipmap count, same texture format.
 
-3. Choose the ones you wish to repack and **copy** them to another folder (e.g. `MODDED`), keeping the subfolder structure (e.g. 
+3. Choose the ones you wish to repack and **copy** them to another folder (e.g. `MODDED`), keeping the subfolder structure (the \base folder needs to be the first folder inside the MODDED folder)
+
 ❗ you need **both** .dds/.buffer and .xbm/.mesh files in the MODDED folder e.g. `judy_body_wet.xbm` AND `judy_body_wet.dds`
 
 4. Run `rebuild -p "MODDED FOLDER PATH" -b -t --keep --unsaferaw`, this will apply the new dds texture to the xbm.
@@ -59,5 +61,7 @@ Some cyberpunk 2077 files contain **raw** information, such as **textures** or *
 5. Run `pack -p "MODDED FOLDER PATH"`, this will create a new .archive file.
  
 6. Place the packed .archive file into the patch folder of your game: `Cyberpunk 2077\archive\pc\patch`  (create it if it doesn't exist)
+
 ⚠️ Do **not** replace existing vanilla archives
+
 ❗ archives need to be named `basegame_YOURMODNAME.archive`
