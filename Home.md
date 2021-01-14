@@ -3,6 +3,10 @@
 [![Discord](https://img.shields.io/discord/717692382849663036.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/Epkq79kd96)
 
 ## Table of Contents
+1. [Extracting Files](https://github.com/WolvenKit/CP77Tools/wiki#extracting-files)
+2. [Extracting Textures](https://github.com/WolvenKit/CP77Tools/wiki#extracting-textures)
+3. [Repacking Textures](https://github.com/WolvenKit/CP77Tools/wiki#repacking-textures)
+
 
 
 ----------
