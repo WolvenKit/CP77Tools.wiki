@@ -27,23 +27,25 @@ Just type in the commands written below and hit Enter.
 
 
 ## Extracting Files
-The cyberpunk 2077 .archives contain files. You can extract those files with the command `archive -e -p "PATH TO ARCHIVE"`, where "PATH TO ARCHIVE" is the full path to the .archive file surrounded with quotation marks (e.g. `C:\MODDING\archives\basegame_4_gamedata.archive`. 
+The cyberpunk 2077 .archives contain files. You can extract those files with the command `unbundle -p "PATH TO ARCHIVE"`, where "PATH TO ARCHIVE" is the full path to the .archive file surrounded with quotation marks (e.g. `C:\MODDING\archives\basegame_4_gamedata.archive`. 
 
-> 💡 The `archive` command also takes folder paths as input (will recursively extract all .archives in a folder), or a list of paths (e.g. `archive -e -p "C:\MODDING\archives\basegame_4_gamedata.archive" "C:\MODDING\archives\basegame_1_engine.archive"`
+> 💡 The `unbundle` command also takes folder paths as input (will recursively extract all .archives in a folder), or a list of paths (e.g. `unbundle -p "C:\MODDING\archives\basegame_4_gamedata.archive" "C:\MODDING\archives\basegame_1_engine.archive"`
 
-> 💡 You can filter the files to extract from an archive with the `-w` (Wildcard) or the `-r` (Regex) filters: `archive -p "PATH TO ARCHIVE" -e -w *.mesh` e.g. will **only** extract files with the extension .mesh.
+> 💡 You can filter the files to extract from an archive with the `-w` (Wildcard) or the `-r` (Regex) filters: `unbundle -p "PATH TO ARCHIVE" -w *.mesh` e.g. will **only** extract files with the extension .mesh.
 
 > ❗ If you encounter strange files with a number as filename and the extension .bin, for these files we have not found the correct name yet. CDPR stores files with their FNV1a64 hash, and the correct filename in human readable form has not been found for all files. (check on the discord for more info about this)
 
 
 ## Extracting Textures
-Some cyberpunk 2077 files contain **raw** information, such as **textures** or **meshes**. You can extract those files with the command `archive -u -p "PATH TO ARCHIVE"`. `-u` stands for *uncooking*. 
+Some cyberpunk 2077 files contain **raw** information, such as **textures** or **meshes**. You can extract those files with the command `uncook -p "PATH TO ARCHIVE"`. 
 
 > ❗ The REDEngine extension for textures is ".xbm"
 
-> 💡 There are a number of files that support uncooking: .mesh, .csv, .xbm and many more.
+> 💡 There are a number of files that support uncooking: .mesh, .csv, .xbm, .mlmask and many more.
 
-> 💡 The same options apply here as well: To uncook only textures use `archive -p "PATH TO ARCHIVE" -u -w *.xbm` and it will **only** uncook files with the extension .xbm.
+> 💡 The in-game textures have .dds fileformat, but the cp77tools support conversions to the most common image formats (png, jpg, tga). E.g. to convert the game textures to png use: `uncook -p "PATH TO ARCHIVE" --uext png`
+
+> 💡 The same options apply here as well: To uncook only textures use `uncook -p "PATH TO ARCHIVE" -w *.xbm` and it will **only** uncook files with the extension .xbm.
 
 ## Repacking Textures
 
@@ -55,7 +57,7 @@ Some cyberpunk 2077 files contain **raw** information, such as **textures** or *
 
 ----------
 
-1. **Extract** the textures as xbm and dds/buffer with `archive -e -u -p` into a folder of your choice (see above)
+1. **Extract** the textures as xbm and dds/buffer with `uncook -p` into a folder of your choice (see above)
 
 2. Make your **edit** to the dds file.
 
