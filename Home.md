@@ -23,7 +23,7 @@ Just type in the commands written below and hit Enter.
 
 💡 Type in `-h` to display a list of all commands the CP77Tools supports
 
-💡 Type in `archive -h` to display a list of all options the `archive` command has (also works with all other commands of course like `pack -h`)
+💡 Type in `unbundle -h` to display a list of all options the `archive` command has (also works with all other commands of course like `pack -h`)
 
 
 ## Extracting Files
