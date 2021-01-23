@@ -6,7 +6,7 @@
 1. [Extracting Files](https://github.com/WolvenKit/CP77Tools/wiki#extracting-files)
 2. [Extracting Textures](https://github.com/WolvenKit/CP77Tools/wiki#extracting-textures)
 3. [Repacking Textures](https://github.com/WolvenKit/CP77Tools/wiki#repacking-textures)
-
+3. [Converting Textures](https://github.com/WolvenKit/CP77Tools/wiki#converting-textures)
 
 
 ----------
@@ -19,11 +19,13 @@ Just type in the commands written below and hit Enter.
 
 ❗  And the cp77 tools also require oo2ext_7_win64.dll to decompress certain files. Copy and paste the dll found here `Cyberpunk 2077\bin\x64\oo2ext_7_win64.dll` into the cp77Tools folder.
 
+⚠️ This guide is made for version 1.1 of the tools. Do not use with lower versions
+
 ----------
 
 💡 Type in `-h` to display a list of all commands the CP77Tools supports
 
-💡 Type in `unbundle -h` to display a list of all options the `archive` command has (also works with all other commands of course like `pack -h`)
+💡 Type in e.g. `unbundle -h` to display a list of all options the `archive` command has (also works with all other commands of course like `pack -h`)
 
 
 ## Extracting Files
@@ -37,7 +39,7 @@ The cyberpunk 2077 .archives contain files. You can extract those files with the
 
 
 ## Extracting Textures
-Some cyberpunk 2077 files contain **raw** information, such as **textures** or **meshes**. You can extract those files with the command `uncook -p "PATH TO ARCHIVE"`. 
+Some cyberpunk 2077 files contain **raw** information, such as **textures** or **meshes**. You can extract those files with the command `uncook -p "PATH TO ARCHIVE"`
 
 > ❗ The REDEngine extension for textures is ".xbm"
 
@@ -48,14 +50,6 @@ Some cyberpunk 2077 files contain **raw** information, such as **textures** or *
 > 💡 The same options apply here as well: To uncook only textures use `uncook -p "PATH TO ARCHIVE" -w *.xbm` and it will **only** uncook files with the extension .xbm.
 
 ## Repacking Textures
-
-> ⚠️ do not version 0.2 or lower
-
-> ⚠️ do not use files you have rebuilt with an earlier version of the tools
-
-> ⚠️ do not use files you have extracted with version 0.2 or lower
-
-----------
 
 1. **Extract** the textures as xbm and dds/buffer with `uncook -p` into a folder of your choice (see above)
 
@@ -76,3 +70,13 @@ Some cyberpunk 2077 files contain **raw** information, such as **textures** or *
 > ⚠️ Do **not** replace existing vanilla archives
 
 > ❗ archives need to be named `basegame_YOURMODNAME.archive`
+
+
+## Converting Textures
+Some cyberpunk 2077 files that can be *uncooked* (.xbm, .csv, .mlmask) can also be *converted* (or "exported") to their raw file format. E.g. export a xbm texture file to png: `export --uext png -p "PATH TO FILE"`
+
+> ❗ The REDEngine extension for textures is ".xbm"
+
+> 💡 There are a number of files that support exporting: .mesh, .csv, .xbm, .mlmask and many more.
+
+> 💡 The in-game textures have .dds fileformat, but the cp77tools support conversions to the most common image formats (png, jpg, tga). E.g. to convert the game textures to png use: `uncook -p "PATH TO ARCHIVE" --uext png`
