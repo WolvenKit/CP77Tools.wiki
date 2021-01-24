@@ -17,8 +17,6 @@ Just type in the commands written below and hit Enter.
 
 ❗  The app requires NET5.0 (if you don't have it: https://dotnet.microsoft.com/download/dotnet/5.0)
 
-❗  And the cp77 tools also require oo2ext_7_win64.dll to decompress certain files. Copy and paste the dll found here `Cyberpunk 2077\bin\x64\oo2ext_7_win64.dll` into the cp77Tools folder.
-
 ⚠️ This guide is made for version 1.1 of the tools. Do not use with lower versions
 
 ----------
